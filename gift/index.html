@@ -157,6 +157,7 @@ function mission(t,code,g){
 const finalKey=(t,mine,theirs)=>t===IDS[0]?[mine,theirs]:[theirs,mine];
 
 async function teamDone(t,c,me){
+ set("clear."+t,c.clear);
  const o=IDS.find(x=>x!==t),theirs=get("clear."+o);let note="";
  if(theirs){
   const r=await unlock("final",...finalKey(t,c.clear,theirs));if(me!==run)return;
